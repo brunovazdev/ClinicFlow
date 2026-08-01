@@ -1,0 +1,16 @@
+{% extends 'clinica/base.html' %}
+{% block title %}Criar Médico · ClinicFlow{% endblock %}
+{% block body %}
+<div class="login-wrap">
+    <div class="form-card">
+        <h1>Novo médico</h1>
+        <p class="subtitle">Cadastre um profissional e sua especialidade.</p>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Cadastrar</button>
+        </form>
+        <a class="back-link" href="{% url 'home' %}">&larr; Voltar para a lista</a>
+    </div>
+</div>
+{% endblock %}

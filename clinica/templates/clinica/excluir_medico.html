@@ -1,0 +1,18 @@
+{% extends 'clinica/base.html' %}
+{% block title %}Excluir Médico · ClinicFlow{% endblock %}
+{% block body %}
+<div class="login-wrap">
+    <div class="confirm-card">
+        <div class="warn-badge">!</div>
+        <h1>Excluir médico</h1>
+        <p>Tem certeza que deseja excluir <strong>{{ medico.nome }}</strong>? Agendamentos vinculados a ele também serão removidos.</p>
+        <div class="confirm-actions">
+            <a class="btn btn-outline" style="flex:1; text-align:center;" href="{% url 'home' %}">Cancelar</a>
+            <form action="" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger">Excluir</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

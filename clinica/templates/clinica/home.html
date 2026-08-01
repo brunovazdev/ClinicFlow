@@ -1,0 +1,122 @@
+{% extends 'clinica/base.html' %}
+{% block title %}ClinicFlow{% endblock %}
+{% block content %}
+
+<section class="section" id="agendamentos">
+    <div class="section-head">
+        <div>
+            <h2>Agendamentos</h2>
+            <p class="count">Ordenados pela consulta mais próxima</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'criar_agendamento' %}">+ Novo agendamento</a>
+    </div>
+    {% if agendamentos %}
+    <div class="list">
+        <div class="list-row list-row--agendamento list-head">
+            <span>Paciente</span>
+            <span>Médico</span>
+            <span>Data e hora</span>
+            <span></span>
+        </div>
+        {% for agendamento in agendamentos %}
+        <div class="list-row list-row--agendamento">
+            <span class="cell">{{ agendamento.paciente }}</span>
+            <span class="cell">{{ agendamento.medico }} <span style="color: var(--ink-muted); font-size: 12px;">— {{ agendamento.medico.especialidade }}</span></span>
+            <span class="cell-date">{{ agendamento.hora_agendamento|date:"d/m/Y \à\s H:i" }}</span>
+            <span class="actions">
+                <a href="{% url 'editar_agendamento' agendamento.id %}">Editar</a>
+                <a class="danger" href="{% url 'excluir_agendamento' agendamento.id %}">Excluir</a>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nenhum agendamento cadastrado ainda.</p>
+    {% endif %}
+</section>
+
+<section class="section" id="especialidades">
+    <div class="section-head">
+        <div>
+            <h2>Especialidades</h2>
+        </div>
+        <a class="btn btn-primary" href="{% url 'criar_especialidade' %}">+ Nova especialidade</a>
+    </div>
+    {% if especialidades %}
+    <div class="list">
+        <div class="list-row list-head">
+            <span>Nome</span>
+            <span></span>
+        </div>
+        {% for especialidade in especialidades %}
+        <div class="list-row">
+            <span class="cell">{{ especialidade }}</span>
+            <span class="actions">
+                <a href="{% url 'editar_especialidade' especialidade.id %}">Editar</a>
+                <a class="danger" href="{% url 'excluir_especialidade' especialidade.id %}">Excluir</a>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nenhuma especialidade cadastrada ainda.</p>
+    {% endif %}
+</section>
+
+<section class="section" id="medicos">
+    <div class="section-head">
+        <div>
+            <h2>Médicos</h2>
+        </div>
+        <a class="btn btn-primary" href="{% url 'criar_medico' %}">+ Novo médico</a>
+    </div>
+    {% if medicos %}
+    <div class="list">
+        <div class="list-row list-head">
+            <span>Nome</span>
+            <span></span>
+        </div>
+        {% for medico in medicos %}
+        <div class="list-row">
+            <span class="cell">{{ medico }} <span style="color: var(--ink-muted); font-size: 13px;">— {{ medico.especialidade }}</span></span>
+            <span class="actions">
+                <a href="{% url 'editar_medico' medico.id %}">Editar</a>
+                <a class="danger" href="{% url 'excluir_medico' medico.id %}">Excluir</a>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nenhum médico cadastrado ainda.</p>
+    {% endif %}
+</section>
+
+<section class="section" id="pacientes">
+    <div class="section-head">
+        <div>
+            <h2>Pacientes</h2>
+        </div>
+        <a class="btn btn-primary" href="{% url 'criar_paciente' %}">+ Novo paciente</a>
+    </div>
+    {% if pacientes %}
+    <div class="list">
+        <div class="list-row list-head">
+            <span>Nome</span>
+            <span></span>
+        </div>
+        {% for paciente in pacientes %}
+        <div class="list-row">
+            <span class="cell">{{ paciente }}</span>
+            <span class="actions">
+                <a href="{% url 'editar_paciente' paciente.id %}">Editar</a>
+                <a class="danger" href="{% url 'excluir_paciente' paciente.id %}">Excluir</a>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nenhum paciente cadastrado ainda.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

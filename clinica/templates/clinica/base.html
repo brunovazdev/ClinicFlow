@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ClinicFlow{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'clinica/style.css' %}">
+</head>
+<body>
+    {% block body %}
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">+</span>
+            ClinicFlow
+        </div>
+        <nav>
+            <a href="{% url 'home' %}#agendamentos">Agendamentos</a>
+            <a href="{% url 'home' %}#especialidades">Especialidades</a>
+            <a href="{% url 'home' %}#medicos">Médicos</a>
+            <a href="{% url 'home' %}#pacientes">Pacientes</a>
+        </nav>
+        <form class="logout-form" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Sair</button>
+        </form>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+    {% endblock %}
+</body>
+</html>
